@@ -1,0 +1,13 @@
+{
+ "n_folds": 220,
+ "n_points": 8312,
+ "max_resid": 9.973688541720094e-13,
+ "morse_jumps": [
+  1
+ ],
+ "min_second_smallest_abs_eig_at_folds": 0.02075919786479146,
+ "min_abs_eig_at_stable_points": 0.0001546611092128033,
+ "n_folds_refined": 220,
+ "max_fold_h_difference": 9.025002967177898e-13,
+ "max_fold_gap_difference": 2.87125878628558e-12
+}
