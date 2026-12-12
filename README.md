@@ -1,9 +1,6 @@
 # Cross-topic susceptibility in multiplex bounded-confidence models
 
-Code and data accompanying the article
-
-> M. Boudourides, *Cross-topic susceptibility in multiplex bounded-confidence models*,
-> submitted to *Networks and Heterogeneous Media* (2026).
+Code and data accompanying the article "Cross-topic susceptibility in multiplex bounded-confidence models" by M. Boudourides (2026).
 
 ## Contents
 
