@@ -19,11 +19,12 @@ Python 3.11 or later, NumPy, SciPy, Matplotlib, NetworkX. The exact versions use
 | `v2_bistability.py` | Grid-based branches of the two-person motif (superseded in the figure by the exact curves) |
 | `fold_two_person.py` | Exact fold points and cusp of the two-person motif (Proposition: bifurcations of the two-person motif) → `v3_two_person_folds.json` |
 | `v3_continuation.py ER 20` | Pseudo-arclength continuation in `h` of the topic-1 equilibrium branch for realization 0 (seed 1000) of the salience experiment, with up/down sweeps and their diagnostics → `v3_continuation_ER_g20.json` (about 20 minutes) |
+| `v4_continuation_strict.py ER 20 0.005 r` | Strict-acceptance rerun of the continuation (audit of `v3_continuation.py`) for realization `r` (seed 1000 + r): augmented residual < 1e-12 with no fallback, refinement only from successfully corrected points, exit diagnostics, and fold coefficients `a2` (quadratic) and `b` (transversality) at every turning point → `v4_continuation_ER_g20_r{r}_ds0.005.json` |
 | `v2_multistab.py ERrand|SBMpol` | Endpoint dependence on initial conditions on 200-node networks |
 | `v2_zealots.py` | Fully anchored individuals with random, high-degree, and low-degree placement |
 | `v2_deepdag.py` | Five-topic, two-level cascade |
 | `v2_discrete.py` | Discrete-time hard-threshold analogue with stopping and freezing diagnostics |
-| `exp1_traj.py` | Illustrative trajectories (seed 21) |
+| `exp1_traj.py` | Illustrative trajectories (seed 21; tolerances 1e-7/1e-9); the figure shows the same 50 individuals in both rows |
 | `exp5_spectrum.py` | Validation of the linearization (seed 11) |
 | `make_figs.py`, `make_figs_v2.py` | Figures |
 | `make_all_figs.sh` | Regenerates every figure of the paper from the data files |

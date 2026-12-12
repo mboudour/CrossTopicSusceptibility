@@ -7,7 +7,7 @@ Code and data accompanying the article "Cross-topic susceptibility in multiplex 
 | Folder | What it contains |
 |---|---|
 | `code/` | Python scripts for every numerical result and figure (see `code/README.md`) |
-| `data/` | Saved numerical outputs (JSON/NPZ/NPY/CSV); every JSON file has a `meta` block with software versions, solver tolerances, seeds and horizons |
+| `data/` | Saved numerical outputs (JSON/NPZ/NPY/CSV); `data/MANIFEST.md` lists the generating script, seed and solver settings of every file |
 | `figs/` | The figures of the article and its supplementary material (PDF) |
 
 ## Requirements

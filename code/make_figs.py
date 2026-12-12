@@ -30,9 +30,11 @@ fig.savefig(F + "fig_kernel.pdf"); plt.close(fig)
 # Trajectories
 fig, ax = plt.subplots(2, 3, figsize=(7.2, 4.0), sharex=True, sharey=True)
 rng = np.random.default_rng(0)
+idx = None   # the same 50 individuals are displayed in both rows (same networks and initial opinions)
 for r, tag in enumerate(["a", "b"]):
     z = np.load(D + f"exp1_{tag}.npz"); t = z["t"]; Y = z["y"]; S = float(z["S"])
-    idx = rng.choice(Y.shape[1], 50, replace=False)
+    if idx is None:
+        idx = rng.choice(Y.shape[1], 50, replace=False)
     for c_, (k, name) in enumerate([(1, "topic 2 (fundamental)"), (2, "topic 3 (fundamental)"), (0, "topic 1 (dependent)")]):
         a = ax[r, c_]
         col = BLUE if k else ORANGE
