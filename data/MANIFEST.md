@@ -8,7 +8,9 @@ ODE integration uses `scipy.integrate.solve_ivp` (RK45). Unless noted, the toler
 rtol = 1e-8 and atol = 1e-10 (`common_v2.py`). An *endpoint* is the state after integrating to T and then for a further
 T_extra. A *numerical equilibrium* is an endpoint whose residual and continued-integration displacement
 are both below 1e-7. The settling helper does not store the solver status flag; the endpoint
-diagnostics are stored instead.
+diagnostics are stored instead. In the meta blocks of `v2_zealots.json`, `v2_deepdag.json` and
+`v2_discrete.json`, the field `seeds` lists the realization index r; the actual seed is `seed_base + r`
+(fields `seed_base` and `seed_rule`).
 
 | File | Script | Seeds | Settings | Own metadata |
 |---|---|---|---|---|
@@ -26,3 +28,4 @@ diagnostics are stored instead.
 | `v3_continuation_ER_g20_ds0.0025.json` | `v3_continuation.py ER 20 0.0025` | 1000 | maximal step 0.0025 | meta |
 | `v3_fold_table.csv`, `v3_fold_summary.json` | `make_fold_table.py` | — | derived from the two files above | no (derived) |
 | `v4_continuation_ER_g20_r{0,1,2}_ds0.005.json` | `v4_continuation_strict.py ER 20 0.005 r` | 1000 + r | strict acceptance (augmented residual < 1e-12, at most 30 Newton updates, no fallback); refinement uses only successfully corrected points; stores exit diagnostics and fold coefficients a2 and b | meta |
+| `analysis_summary.txt` | `analysis_summary.py` (run by `make_all_figs.sh`) | — | summary statistics recomputed from the files above | no (derived) |

@@ -27,7 +27,8 @@ Python 3.11 or later, NumPy, SciPy, Matplotlib, NetworkX. The exact versions use
 | `exp1_traj.py` | Illustrative trajectories (seed 21; tolerances 1e-7/1e-9); the figure shows the same 50 individuals in both rows |
 | `exp5_spectrum.py` | Validation of the linearization (seed 11) |
 | `make_figs.py`, `make_figs_v2.py` | Figures |
-| `make_all_figs.sh` | Regenerates every figure of the paper from the data files |
+| `analysis_summary.py` | Recomputes the summary statistics and tables from the saved data |
+| `make_all_figs.sh` | Regenerates every figure from the data files, then runs `analysis_summary.py` |
 | `run_queue.sh` | Runs all v2 experiments |
 
 ## Conventions
@@ -55,11 +56,17 @@ Python 3.11 or later, NumPy, SciPy, Matplotlib, NetworkX. The exact versions use
 
 There are two levels of reproduction.
 
-1. **Figures from saved data.** `./make_all_figs.sh` regenerates all eight figures of the paper and the supplementary figure from the
+1. **Figures from saved data.** `./make_all_figs.sh` regenerates the four figure files of the paper (Figures 1, 3, 4 and 5; Figure 2 is drawn in LaTeX) and the five supplementary figures (SM1–SM5) from the
    files in `../data/`. We checked this by deleting `../figs/` and rerunning the script before packaging.
 2. **Numerical results from scratch.** `./run_all_experiments.sh` reruns every simulation, the exact fold
    computation for the two-person motif, the pseudo-arclength continuation (default step and a refinement
-   with half the maximal step), the fold table, and then all figures. It takes several hours on one core.
+   with half the maximal step), the fold table, the strict-acceptance continuation for realizations 0, 1 and 2
+   (`v4_continuation_strict.py`, roughly 10–30 minutes each; realization 1 has the longest branch), and then all
+   figures. It takes several hours on one core.
+3. **Summary statistics.** `python3 analysis_summary.py` recomputes, without simulating, the principal statistics
+   quoted in the paper and its supplement from `../data/` (numerical-equilibrium and drifting classifications with
+   threshold 1e-7, the drifting-endpoint table, normalized gaps, and the continuation table). `make_all_figs.sh`
+   runs it and writes `../data/analysis_summary.txt`.
 
 ## Pseudo-arclength continuation (`v3_continuation.py`)
 

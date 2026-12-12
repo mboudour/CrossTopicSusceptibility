@@ -1,7 +1,7 @@
 # Five topics: 4,5 fundamental (consensus near -0.5, +0.5); 2,3 depend on {4,5}; 1 depends on {2,3}.
 import numpy as np
 from common_v2 import *
-out = dict(meta=meta(experiment="deep DAG", seeds=list(range(20)), T=600, T_extra=300), runs={})
+out = dict(meta=meta(experiment="deep DAG", seeds=list(range(20)), seed_base=5000, seed_rule="numpy.random.default_rng(5000 + r), r = 0..19", T=600, T_extra=300), runs={})
 for gamma in [5, 20]:
     for S in [0.2, 0.5, 0.8]:
         R = dict(sd=[], sdmix=[], resid=[], cont=[])

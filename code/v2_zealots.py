@@ -2,7 +2,7 @@
 import numpy as np
 from common_v2 import *
 fs = np.round(np.linspace(0, 0.5, 11), 3)
-out = dict(meta=meta(experiment="zealots", seeds=list(range(20)), T=3000, T_extra=1000), f=fs.tolist(), runs={})
+out = dict(meta=meta(experiment="zealots", seeds=list(range(20)), seed_base=3000, seed_rule="numpy.random.default_rng(3000 + r), r = 0..19", T=3000, T_extra=1000), f=fs.tolist(), runs={})
 for gamma in [2, 20]:
     for place in ["random", "high-degree", "low-degree"]:
         R = dict(sd=[], frac_pole=[], resid=[], cont=[])

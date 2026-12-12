@@ -14,7 +14,7 @@ def step(X, adj, s1, s2, c=C):
     return Y
 
 Ss = np.round(np.linspace(0, 1, 11), 2)
-out = dict(meta=meta(experiment="discrete", seeds=list(range(20)), tol=1e-10, extra_steps=1000),
+out = dict(meta=meta(experiment="discrete", seeds=list(range(20)), seed_base=7000, seed_rule="numpy.random.default_rng(7000 + r), r = 0..19", tol=1e-10, extra_steps=1000),
            S=Ss.tolist(), sd=[], steps=[], met=[], frozen=[], boundary=[], src_clusters=[])
 for seed in range(20):
     rng = np.random.default_rng(7000 + seed)
