@@ -137,8 +137,10 @@ for rr in range(3):
             i = j + 1
         else:
             i += 1
-    lo, hi = br[segs[-1][0]]["h"], br[segs[0][1]]["h"]
-    print(f"   hysteresis window (stored points, outer stable segments) ({lo:.4f}, {hi:.4f}); "
+    fs = a([x["s"] for x in fo])
+    lo = fo[int(np.argmin(abs(fs - br[segs[-1][0]]["s"])))]["h"]   # fold bounding the outer upper segment
+    hi = fo[int(np.argmin(abs(fs - br[segs[0][1]]["s"])))]["h"]    # fold bounding the outer lower segment
+    print(f"   hysteresis window (folds bounding the outer stable segments) ({lo:.4f}, {hi:.4f}); "
           f"stable segments {len(segs)}; max unstable directions {max(x['npos'] for x in br)}; "
           f"turning points in [{np.floor(fh.min() * 1e4) / 1e4:.4f}, {np.ceil(fh.max() * 1e4) / 1e4:.4f}] "
           f"(outward rounding); h range [{br[0]['h']:.4f}, {br[-1]['h']:.4f}]")

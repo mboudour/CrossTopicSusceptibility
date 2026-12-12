@@ -102,11 +102,11 @@ Strict-acceptance continuation (v4_continuation_ER_g20_r*_ds0.005.json)
 =======================================================================
  r  points  folds    turning-point range  max aug resid  min|a2|  min|b|  rej refail
  0    8312    220   [0.6683, 0.7673]       9.97e-13    0.048   0.160    3      0
-   hysteresis window (stored points, outer stable segments) (0.6683, 0.7666); stable segments 44; max unstable directions 4; turning points in [0.6682, 0.7674] (outward rounding); h range [0.0000, 0.9999]
+   hysteresis window (folds bounding the outer stable segments) (0.6683, 0.7666); stable segments 44; max unstable directions 4; turning points in [0.6682, 0.7674] (outward rounding); h range [0.0000, 0.9999]
    max Newton iterations 7; all Morse jumps 1: True; max |lambda0| at folds 5.1e-15; min second-smallest |eig| 0.0208
  1   24865   1054   [0.6768, 0.7864]       1.00e-12    0.079   0.071    9      0
-   hysteresis window (stored points, outer stable segments) (0.6769, 0.7753); stable segments 120; max unstable directions 4; turning points in [0.6768, 0.7865] (outward rounding); h range [0.0000, 0.9999]
+   hysteresis window (folds bounding the outer stable segments) (0.6768, 0.7753); stable segments 120; max unstable directions 4; turning points in [0.6768, 0.7865] (outward rounding); h range [0.0000, 0.9999]
    max Newton iterations 5; all Morse jumps 1: True; max |lambda0| at folds 6.0e-15; min second-smallest |eig| 0.0133
  2   14178    404   [0.6757, 0.7823]       1.00e-12    0.108   0.139    5      0
-   hysteresis window (stored points, outer stable segments) (0.6758, 0.7657); stable segments 68; max unstable directions 4; turning points in [0.6757, 0.7823] (outward rounding); h range [0.0000, 0.9998]
+   hysteresis window (folds bounding the outer stable segments) (0.6757, 0.7657); stable segments 68; max unstable directions 4; turning points in [0.6757, 0.7823] (outward rounding); h range [0.0000, 0.9998]
    max Newton iterations 5; all Morse jumps 1: True; max |lambda0| at folds 2.6e-15; min second-smallest |eig| 0.0244
